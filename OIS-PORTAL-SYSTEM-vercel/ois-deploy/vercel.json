@@ -1,0 +1,22 @@
+{
+  "buildCommand": "node scripts/build-static.js",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/upload-file", "destination": "/api/upload-file" },
+    { "source": "/api/list-files",  "destination": "/api/list-files"  }
+  ],
+  "redirects": [
+    { "source": "/admin",     "destination": "/pages/admin-dashboard.html" },
+    { "source": "/dashboard", "destination": "/pages/user-dashboard.html"  },
+    { "source": "/search",    "destination": "/unified-search-updated.html" }
+  ],
+  "headers": [
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        { "key": "Content-Type",                   "value": "text/csv; charset=utf-8" },
+        { "key": "Access-Control-Allow-Origin",    "value": "*" }
+      ]
+    }
+  ]
+}
